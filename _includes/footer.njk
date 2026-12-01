@@ -34,3 +34,42 @@
       <p class="footer__text" style="margin-top: 0.5rem; font-size: 0.75rem;"><a href="/privacy/" style="color: rgba(255,255,255,0.7);">Privacy Policy</a> &nbsp;·&nbsp; <a href="/accessibility/" style="color: rgba(255,255,255,0.7);">Accessibility</a></p>
     </div>
   </footer>
+
+  <!-- Enquiry tracking: most people email Lauren instead of using the form,
+       so a form-only goal misses them. These named events feed the
+       "Enquiry started" conversion in PostHog. No personal data is sent. -->
+  <script>
+  (function () {
+    function cap(name, props) {
+      try {
+        if (window.posthog && typeof window.posthog.capture === 'function') {
+          window.posthog.capture(name, props);
+        }
+      } catch (err) { /* analytics must never break the page */ }
+    }
+    document.addEventListener('click', function (e) {
+      var el = e.target;
+      if (!el || typeof el.closest !== 'function') return;
+      var a = el.closest('a');
+      if (!a) return;
+      var href = a.getAttribute('href') || '';
+      var props = {
+        link_text: (a.textContent || '').trim().slice(0, 80),
+        from_page: window.location.pathname
+      };
+      if (href.indexOf('mailto:') === 0) {
+        cap('enquiry_email_click', props);
+      } else if (href.indexOf('/contact') === 0 || href.indexOf('laurensaysyay.com/contact') > -1) {
+        cap('contact_cta_click', props);
+      } else if (href.indexOf('canva.com') > -1) {
+        cap('speaker_sheet_click', props);
+      }
+    }, true);
+    var form = document.querySelector('form[name="contact"]');
+    if (form) {
+      form.addEventListener('submit', function () {
+        cap('contact_form_submit', { from_page: window.location.pathname });
+      });
+    }
+  })();
+  </script>
