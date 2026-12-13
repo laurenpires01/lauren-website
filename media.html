@@ -166,7 +166,7 @@ navActive: media
       <div class="video-grid video-grid--4 fade-in">
 {% for m in media %}{% if m.video and m.kind == "broadcast" %}        <div>
           <div class="video-embed">
-            <iframe src="https://www.youtube.com/embed/{{ m.video }}" title="Lauren Pires on {{ m.outlet }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://www.youtube-nocookie.com/embed/{{ m.video }}" title="Lauren Pires on {{ m.outlet }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           </div>
           <p class="video-caption"><strong>{{ m.outlet }}</strong><br>{{ m.title }} — {{ m.date | monthYear }}</p>
         </div>
@@ -300,7 +300,7 @@ navActive: media
       <div class="video-grid video-grid--4 fade-in" style="margin-bottom: 2.5rem;">
 {% for m in media %}{% if m.video and m.kind != "broadcast" %}        <div>
           <div class="video-embed">
-            <iframe src="https://www.youtube.com/embed/{{ m.video }}" title="Lauren Pires on {{ m.outlet }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+            <iframe src="https://www.youtube-nocookie.com/embed/{{ m.video }}" title="Lauren Pires on {{ m.outlet }}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
           </div>
           <p class="video-caption"><strong>{{ m.outlet }}</strong><br>{{ m.title }} — {{ m.date | monthYear }}</p>
         </div>

@@ -781,7 +781,7 @@ navCtaHref: "/contact/"
         lastFocus = e.currentTarget;
         const id = lastFocus.dataset.video;
         const title = lastFocus.dataset.title || 'Video';
-        frame.innerHTML = '<iframe src="https://www.youtube.com/embed/' + id + '?autoplay=1&rel=0" title="' + title +
+        frame.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + title +
           '" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
         box.setAttribute('aria-label', title);
         box.hidden = false;
