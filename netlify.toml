@@ -48,6 +48,16 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy        = "strict-origin-when-cross-origin"
 
+# ---- 301s: old Wix-era paths ----
+# /home was the old site's home page address. Google still had it
+# indexed and was getting a 404 (last crawled Oct 27, 2026).
+
+[[redirects]]
+  from   = "/home"
+  to     = "/"
+  status = 301
+  force  = true
+
 # ---- 301s: old /page.html URLs -> clean URLs ----
 # force = true so nothing at the path can shadow the redirect.
 
